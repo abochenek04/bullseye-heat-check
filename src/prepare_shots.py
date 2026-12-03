@@ -1,9 +1,8 @@
-"""Prepare the shot histories checked in notebook 01. Refactored with OpenAI Codex."""
+#this is a helper fucntion built to help notebook 2 get work done from 1 without repeating steps
+#zip into table of shots, how many of my last 3s went in
 
 from zipfile import ZipFile
-
 import pandas as pd
-
 
 def load_eligible_shots(archive_path):
     """Load shots with three earlier attempts in an unambiguous player-game."""
@@ -26,4 +25,6 @@ def load_eligible_shots(archive_path):
         ordered_shots.groupby(["GAME_ID", "PLAYER_ID"])["SHOT_MADE"]
         .transform(lambda makes: makes.shift(1).rolling(3).sum())
     )
+
+    #get rid of NaN, keep player 4 and more attempts (almost 150k shots)
     return ordered_shots.dropna(subset=["last_three_makes"]).copy()
