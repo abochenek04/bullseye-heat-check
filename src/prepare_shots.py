@@ -1,3 +1,5 @@
+#OpenAI asissted in syntax generation of code, but manually checked code generated for correctness and understanding 
+
 #this is a helper fucntion built to help notebook 2 get work done from 1 without repeating steps
 #zip into table of shots, how many of my last 3s went in
 
