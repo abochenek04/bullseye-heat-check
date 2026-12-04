@@ -13,14 +13,20 @@ def add_game_clock(shots):
     shots["SECONDS_LEFT_IN_PERIOD"] = shots["MINS_LEFT"] * 60 + shots["SECS_LEFT"]
     return shots
 
-def build_logistic_model(categorical_features, numeric_features, C=1.0):
-    #return untrinaiend pipeline, prepare features and fit logistic regression
-    preprocess = ColumnTransformer([
-        #one hot turns label into 0/1, then ignoring unkown players to avoid crashing
-        #standardize each number to mean 0 and sd 1 so distance and time are comparable, and so regularization pentaly treats each fairly
+#NN will need same one-hot and standardize step that LR uses. instead of copying, make a function that both models share
+#comparison will stay controlled (and more modular code)
+
+def build_preprocessor(categorical_features, numeric_features):
+    """Return the shared feature preparation used by both logistic regression and the neural network,
+    one-hot encode labels and standardize numbers."""
+    return ColumnTransformer([
         ("categories", OneHotEncoder(handle_unknown="ignore"), categorical_features),
         ("numbers", StandardScaler(), numeric_features),
     ])
+
+def build_logistic_model(categorical_features, numeric_features, C=1.0):
+    #return untrinaiend pipeline, prepare features and fit logistic regression
+    preprocess = build_preprocessor(categorical_features, numeric_features)
     return Pipeline([
         ("preprocess", preprocess),
         #learn a weight per column, sum for a shot, expect proabbility between 0 and 1, C controls pentaly (small c is strong, large c is weak)
