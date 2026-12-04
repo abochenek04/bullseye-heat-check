@@ -64,7 +64,7 @@ def average_loss(model, loader, loss_fn):
 
 #the following training sequence gets structure from class homework trianing functions
 #train with the Adam optimizer and early stopping. Returns the best model and a per-epoch history.
-#patience ensures epochs have some relevant change between one another, otherwise stops.
+#patience is how many epochs in a row February loss may fail to improve before training stops.
 def train_network(model, train_loader, val_loader, learning_rate=1e-4, max_epochs=100, patience=3, seed=0):
     
     torch.manual_seed(seed)
