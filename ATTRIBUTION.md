@@ -15,6 +15,8 @@ analyzed (either by typing the providing code to understand or writing
 comments to provide purpose of blocks of code) to ensure full understanding, 
 placement, purpose, and correctness.
 
+I also utilized Veed.io as a video editing software.
+
 Additionally, most formatting sections in repository and summaries were crafted by Claude Code to give a more clear and appealing visual, whether that be summaries, tables, or graphs.
 
 ## Dataset
