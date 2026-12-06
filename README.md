@@ -22,4 +22,32 @@ Then run the notebooks in order (01 → 06) from the `notebooks/` folder. See SE
 
 ## Video Links
 
+- [Demo video](https://drive.google.com/file/d/1bykie7fS2NCZ2z1nNT1lSvq6r_cCE_X7/view?usp=sharing)
+- [Technical walkthrough](https://drive.google.com/file/d/17hPaz6XtyBa6bs7o5xT_lpcC9WtHtUX-/view?usp=sharing)
+
 ## Evaluation
+
+I tested whether knowing how many of a player’s previous three shots in the same game went in helps predict their next shot, after accounting for who was shooting and what kind of shot they took. I trained on league-wide games from October through January, chose model settings on February games, and evaluated every model on the same **1,385 Bulls shots from their final 22 games**.
+
+### Bulls test results
+
+My main metric was **log loss** because the goal was to estimate the chance of a make. It penalizes predictions that give the actual outcome a low probability. I also report **Brier score** for probability error and **ROC-AUC** for how well the models rank makes above misses.
+
+| Model | Log loss ↓ | Brier score ↓ | ROC-AUC ↑ |
+| --- | ---: | ---: | ---: |
+| Constant guess (46.7%) | 0.69545 | 0.25115 | 0.50000 |
+| Logistic regression, context | 0.65163 | 0.23032 | 0.65018 |
+| Logistic regression, context + streak | 0.65118 | 0.23014 | 0.64934 |
+| Neural network, context | 0.64716 | 0.22849 | 0.65301 |
+| Neural network, context + streak | **0.64595** | **0.22799** | **0.65341** |
+
+
+*Neural-network rows show mean scores across three runs.*
+
+### What the streak added
+
+Shot context gave the biggest improvement over the constant guess. The neural network did slightly better than logistic regression with the same inputs. When I averaged the three network predictions for each shot, adding the streak lowered that combined model’s log loss by 0.00120. I measured uncertainty by resampling whole games **2,000 times** because attempts within a game share shooting history. When I resampled the Bulls games, adding the streak sometimes helped logistic regression and sometimes made its predictions worse. It helped the neural network in nearly all the resamples, although the improvement was small.
+
+![Game-level bootstrap of the improvement from adding recent makes](docs/figures/bootstrap.png)
+
+The streak network predicted **47.8%** on average, while the Bulls made **50.1%** of their shots. The biggest gains came from knowing the shooter and the shot. The records lack defender distance, which limits how fully the models can account for shot difficulty. [Calibration and error analysis](notebooks/06_the_bulls.ipynb)
